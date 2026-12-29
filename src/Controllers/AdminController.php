@@ -1,8 +1,8 @@
 <?php namespace Neonbug\Menu\Controllers;
 
 use App;
-use Cache;
 use Request;
+use Neonbug\Common\Helpers\ItemCache;
 
 class AdminController extends \Neonbug\Common\Http\Controllers\BaseAdminController {
 	
@@ -69,9 +69,9 @@ class AdminController extends \Neonbug\Common\Http\Controllers\BaseAdminControll
 		foreach ($delete_ids as $delete_id)
 		{		
 			$this->admin_helper->deleteItem($delete_id, $model, $item->getKeyName());
-			Cache::forget($this->getPackageName() . '::item::' . $item->{$item->getKeyName()});
+			ItemCache::forgetItem($this->getPackageName(), $delete_id);
 		}
-		Cache::forget($this->getPackageName() . '::items');
+		ItemCache::forgetItems($this->getPackageName());
 		
 		return [ 'success' => true ];
 	}

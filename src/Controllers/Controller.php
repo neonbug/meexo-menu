@@ -2,6 +2,7 @@
 
 use App;
 use Cache;
+use Neonbug\Common\Helpers\ItemCache;
 
 class Controller extends \App\Http\Controllers\Controller {
 	
@@ -27,7 +28,7 @@ class Controller extends \App\Http\Controllers\Controller {
 		};
 		
 		$items = (!App::environment('production') ? $get_items() : 
-			Cache::rememberForever(static::PACKAGE_NAME . '::items', $get_items));
+			Cache::rememberForever(ItemCache::itemsKey(static::PACKAGE_NAME), $get_items));
 		
 		return App::make('\Neonbug\Common\Helpers\CommonHelper')
 			->loadView(static::PACKAGE_NAME, 'index', [ 'items' => $items ]);
